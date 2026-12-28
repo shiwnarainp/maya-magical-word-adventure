@@ -25,7 +25,7 @@ It has 100 words in 20 levels, on an adventure map with 10 magical places, and 1
    - My Magical Castle
    - Parent Dashboard
 
-Progress saves automatically and picks up where she left off.
+Progress saves automatically. If she comes back the same day, Start takes her straight back to where she left off.
 
 ## The 10 activities
 
@@ -38,7 +38,7 @@ Progress saves automatically and picks up where she left off.
 7. **Complete the Sentence:** a picture, a sentence with a blank, and three choices, where only one word fits. The full sentence is then read with each word lit up.
 8. **Word Detective:** she finds every copy of a word in that level's short story, with a counter. Then the story is read aloud.
 9. **Memory Match:** ten cards, five pairs, and each word is read when its card flips.
-10. **Read It Aloud:** she reads a word, then taps ⭐ I Read It, or 🔊 to hear the answer. The microphone is optional and must be allowed by a parent. It only cheers her on and never marks her wrong. No audio is recorded or saved.
+10. **Read It Aloud:** she reads a word, then taps ⭐ I Read It, or 🔊 to hear the answer. The microphone is optional and must be allowed by a parent. It only cheers her on and never marks her wrong. When it is used, the browser sends her speech to its own speech service (for example Google, Apple or Microsoft) to recognize the word; this app never records or saves audio. No audio is recorded or saved.
 
 **Star Check (end of each level):** 5 word-recognition questions, 3 spelling questions and 2 sentence questions. Hints appear only after a first try.
 
@@ -102,7 +102,9 @@ First-try answers and corrected answers are recorded separately.
 
 ## Privacy and technical notes
 
-- **Storage:** everything is saved only on this device, in localStorage. There are no accounts, ads, trackers, purchases or outside requests.
-- **Voice:** the device's own voice reads aloud (the Web Speech API), preferring a US English voice. Each device's voice sounds a little different.
-- **Offline:** after the first visit, `sw.js` keeps the app working offline.
-- **Files:** a single `index.html` with the Andika font embedded (SIL Open Font License), plus `sw.js`, `manifest.webmanifest` and `icon.svg`.
+- **Storage:** everything is saved only on this device, in localStorage. There are no accounts, ads, trackers or purchases, and the app itself makes no outside requests. If the browser blocks storage, the app says so and the parent can use Export.
+- **Imports:** an imported progress file is checked field by field before it replaces anything, and the previous progress is kept as a backup on the device.
+- **Microphone (optional, off by default):** the browser's speech recognition may send her voice to the browser maker's speech service. The app never records or stores audio.
+- **Voice:** the device's own voice reads aloud (the Web Speech API), preferring an on-device US English voice. Each device's voice sounds a little different.
+- **Offline:** after the first visit, `sw.js` keeps the app working offline; when online, the newest version always loads first.
+- **Files:** a single `index.html` with the Andika font embedded (SIL Open Font License), plus `sw.js`, `manifest.webmanifest`, `icon.svg` and PNG home-screen icons (180, 192 and 512 px).
